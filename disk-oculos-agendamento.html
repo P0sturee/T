@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agende seu Exame de Visão — Disk Óculos Curitiba</title>
+<meta name="description" content="Agende seu exame de visão na Disk Óculos Curitiba. Exame rápido, sem dilatação de pupila, por apenas R$ 49,90. Atendemos de crianças a idosos.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agende seu Exame de Visão — Disk Óculos Curitiba">
+<meta property="og:description" content="Exame de visão rápido e sem dilatação de pupila, por R$ 49,90. Atendemos de 8 a 100 anos. Agende em 1 minuto pelo WhatsApp.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Disk Óculos">
+
+<!-- Twitter Card (fallback usado por alguns apps) -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agende seu Exame de Visão — Disk Óculos Curitiba">
+<meta name="twitter:description" content="Exame de visão rápido e sem dilatação de pupila, por R$ 49,90. Agende em 1 minuto pelo WhatsApp.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23050708%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22none%22 stroke=%22%2300F5F0%22 stroke-width=%228%22/></svg>">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+  :root{
+    --ink:#050708;
+    --paper:#F7F7F5;
+    --paper-dim:#EEEEEB;
+    --cyan:#00F5F0;
+    --cyan-deep:#00B8B4;
+    --cyan-dim:#00302E;
+    --line:rgba(5,7,8,0.1);
+    --line-soft:rgba(247,247,245,0.14);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--cyan);color:var(--ink);}
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:450;
+    letter-spacing:-0.01em;
+    line-height:1.02;
+  }
+
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--cyan-deep);
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  img{max-width:100%;display:block;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  @media(max-width:640px){
+    .wrap{padding:0 20px;}
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(247,247,245,0.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo-mark{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:18px;
+  }
+  .logo-dot{
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 0 3px rgba(0,245,240,0.18);
+  }
+  .topbar-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:10px 18px;
+    border-radius:100px;
+    font-size:13px;
+    font-weight:600;
+    transition:transform 0.4s var(--ease), background 0.3s;
+  }
+  .topbar-cta:hover{background:var(--cyan-deep);color:var(--ink);}
+  .topbar-cta svg{width:14px;height:14px;}
+
+  @media(max-width:640px){
+    .topbar-cta span{display:none;}
+    .topbar-cta{padding:10px 14px;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    padding:120px 0 80px;
+    overflow:hidden;
+  }
+
+  .hero-grid-bg{
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 75%);
+    opacity:0.6;
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+  }
+
+  .hero-eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .hero-eyebrow .rule{width:32px;height:1px;background:var(--cyan-deep);}
+
+  .hero-headline{
+    font-size:clamp(40px, 7.2vw, 88px);
+    color:var(--ink);
+  }
+  .hero-headline em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--cyan-deep);
+  }
+
+  .hero-sub{
+    margin-top:28px;
+    font-size:clamp(16px,2vw,19px);
+    line-height:1.6;
+    color:rgba(5,7,8,0.62);
+    max-width:520px;
+  }
+
+  .hero-actions{
+    margin-top:44px;
+    display:flex;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:19px 32px;
+    border-radius:100px;
+    font-size:15px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    transition:transform 0.45s var(--ease), background 0.35s;
+    position:relative;
+  }
+  .btn-primary:hover{
+    background:var(--cyan-deep);
+    color:var(--ink);
+    transform:translateY(-2px);
+  }
+  .btn-primary svg{width:18px;height:18px;flex-shrink:0;}
+
+  .price-tag{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .price-old{
+    font-size:15px;
+    color:rgba(5,7,8,0.38);
+    text-decoration:line-through;
+    text-decoration-color:rgba(5,7,8,0.3);
+  }
+  .price-new{
+    font-family:'Fraunces',serif;
+    font-size:34px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .price-new .cents{font-size:20px;}
+  .price-caption{
+    font-size:11.5px;
+    color:rgba(5,7,8,0.5);
+    letter-spacing:0.02em;
+    margin-top:2px;
+  }
+
+  /* Hero stat strip */
+  .hero-stats{
+    margin-top:64px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);
+    padding-top:28px;
+    max-width:640px;
+    gap:20px;
+  }
+  .hero-stat-num{
+    font-family:'Fraunces',serif;
+    font-size:clamp(22px,3vw,30px);
+    font-weight:500;
+  }
+  .hero-stat-label{
+    font-size:12px;
+    color:rgba(5,7,8,0.55);
+    margin-top:4px;
+    line-height:1.4;
+  }
+
+  @media(max-width:640px){
+    .hero-stats{grid-template-columns:repeat(3,1fr);gap:14px;}
+    .hero{padding:110px 0 60px;}
+  }
+
+  /* ============ SIGNATURE: THE VISION SCOPE ============ */
+  .scope-section{
+    position:relative;
+    padding:100px 0;
+    background:var(--ink);
+    color:var(--paper);
+    overflow:hidden;
+  }
+
+  .scope-inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:center;
+  }
+
+  @media(max-width:860px){
+    .scope-inner{grid-template-columns:1fr;gap:48px;}
+  }
+
+  .scope-visual{
+    position:relative;
+    aspect-ratio:1/1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .scope-ring{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid var(--line-soft);
+  }
+  .scope-ring.r1{inset:0;}
+  .scope-ring.r2{inset:14%;border-color:rgba(0,245,240,0.15);}
+  .scope-ring.r3{
+    inset:30%;
+    border:1.5px solid var(--cyan);
+    box-shadow:0 0 60px rgba(0,245,240,0.25), inset 0 0 40px rgba(0,245,240,0.08);
+  }
+  .scope-crosshair{
+    position:absolute;
+    inset:0;
+  }
+  .scope-crosshair::before,
+  .scope-crosshair::after{
+    content:'';
+    position:absolute;
+    background:var(--line-soft);
+  }
+  .scope-crosshair::before{
+    left:0;right:0;top:50%;height:1px;
+  }
+  .scope-crosshair::after{
+    top:0;bottom:0;left:50%;width:1px;
+  }
+  .scope-center{
+    position:relative;
+    z-index:3;
+    width:46%;
+    height:46%;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(0,245,240,0.9), rgba(0,184,180,0.5) 55%, transparent 78%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .scope-pupil{
+    width:34%;
+    height:34%;
+    border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, rgba(20,26,27,0.95), var(--ink) 65%);
+    box-shadow:0 0 0 3px rgba(5,7,8,0.08);
+    will-change:transform;
+  }
+  .scope-caption{
+    position:absolute;
+    left:50%;
+    bottom:6%;
+    transform:translateX(-50%);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.1em;
+    color:rgba(247,247,245,0.72);
+    background:rgba(5,7,8,0.55);
+    padding:6px 14px;
+    border-radius:100px;
+    white-space:nowrap;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+  .scope-tick{
+    position:absolute;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    color:rgba(247,247,245,0.42);
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .scope-tick.t1{top:2%;left:50%;transform:translateX(-50%);}
+  .scope-tick.t2{bottom:2%;left:50%;transform:translateX(-50%);}
+  .scope-tick.t3{left:1%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+  .scope-tick.t4{right:0%;top:50%;transform:translateY(-50%) rotate(90deg);}
+
+  .scope-text{
+    position:relative;
+    z-index:2;
+  }
+  .scope-eyebrow{color:var(--cyan);}
+  .scope-title{
+    margin-top:20px;
+    font-size:clamp(30px,4vw,44px);
+    color:var(--paper);
+  }
+  .scope-desc{
+    margin-top:22px;
+    font-size:16px;
+    line-height:1.68;
+    color:rgba(247,247,245,0.62);
+    max-width:440px;
+  }
+
+  .scope-list{
+    margin-top:36px;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .scope-item{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    padding:16px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .scope-item:last-child{border-bottom:1px solid var(--line-soft);}
+  .scope-item-label{
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    color:var(--paper);
+    flex-shrink:0;
+    width:130px;
+  }
+  .scope-item-val{
+    font-size:14px;
+    color:rgba(247,247,245,0.58);
+    line-height:1.5;
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .steps-section{
+    padding:110px 0;
+  }
+  .steps-head{
+    max-width:560px;
+    margin-bottom:64px;
+  }
+  .steps-title{
+    margin-top:20px;
+    font-size:clamp(30px,4.2vw,46px);
+  }
+  .steps-title em{font-style:italic;font-weight:300;color:var(--cyan-deep);}
+
+  .steps-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(max-width:860px){
+    .steps-grid{grid-template-columns:1fr;}
+  }
+  .step-card{
+    background:var(--paper);
+    padding:44px 36px;
+    position:relative;
+  }
+  .step-num{
+    font-family:'Fraunces',serif;
+    font-size:13px;
+    color:var(--cyan-deep);
+    font-weight:600;
+    letter-spacing:0.05em;
+  }
+  .step-title{
+    margin-top:22px;
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    font-weight:500;
+  }
+  .step-desc{
+    margin-top:12px;
+    font-size:14px;
+    line-height:1.6;
+    color:rgba(5,7,8,0.6);
+  }
+
+  /* ============ INFO / DETAILS STRIP ============ */
+  .details-section{
+    padding:100px 0;
+    background:var(--paper-dim);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .details-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:48px;
+  }
+  @media(max-width:860px){
+    .details-grid{grid-template-columns:repeat(2,1fr);gap:40px 28px;}
+  }
+  @media(max-width:480px){
+    .details-grid{grid-template-columns:1fr;}
+  }
+  .detail-icon{
+    width:38px;height:38px;
+    color:var(--cyan-deep);
+  }
+  .detail-icon svg{width:100%;height:100%;}
+  .detail-title{
+    margin-top:18px;
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    font-weight:500;
+  }
+  .detail-desc{
+    margin-top:8px;
+    font-size:13.5px;
+    line-height:1.55;
+    color:rgba(5,7,8,0.58);
+  }
+
+  /* ============ FORM SECTION ============ */
+  .form-section{
+    padding:110px 0 130px;
+    position:relative;
+  }
+
+  .form-inner{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:0;
+    border:1px solid var(--line);
+    max-width:980px;
+    margin:0 auto;
+  }
+  @media(max-width:860px){
+    .form-inner{grid-template-columns:1fr;}
+  }
+
+  .form-side{
+    background:var(--ink);
+    color:var(--paper);
+    padding:56px 44px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  @media(max-width:640px){
+    .form-side{padding:40px 28px;}
+  }
+
+  .form-side-title{
+    font-size:clamp(26px,3.4vw,32px);
+    color:var(--paper);
+  }
+  .form-side-title em{font-style:italic;font-weight:300;color:var(--cyan);}
+
+  .form-side-desc{
+    margin-top:18px;
+    font-size:14px;
+    line-height:1.65;
+    color:rgba(247,247,245,0.58);
+  }
+
+  .form-side-quote{
+    margin-top:40px;
+    padding-top:28px;
+    border-top:1px solid var(--line-soft);
+  }
+  .form-side-quote-text{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:16px;
+    line-height:1.5;
+    color:rgba(247,247,245,0.85);
+  }
+  .form-side-quote-attr{
+    margin-top:12px;
+    font-size:12px;
+    color:rgba(247,247,245,0.42);
+    letter-spacing:0.04em;
+  }
+
+  .form-side-badges{
+    margin-top:44px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .form-badge{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:13px;
+    color:rgba(247,247,245,0.72);
+  }
+  .form-badge svg{
+    width:16px;height:16px;
+    color:var(--cyan);
+    flex-shrink:0;
+  }
+
+  .form-main{
+    background:var(--paper);
+    padding:56px 48px;
+  }
+  @media(max-width:640px){
+    .form-main{padding:40px 26px;}
+  }
+
+  .form-group{
+    margin-bottom:26px;
+  }
+  .form-group.split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  @media(max-width:480px){
+    .form-group.split{grid-template-columns:1fr;}
+  }
+
+  .form-label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:rgba(5,7,8,0.5);
+    margin-bottom:10px;
+  }
+
+  .form-input,
+  .form-select{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1.5px solid rgba(5,7,8,0.18);
+    padding:12px 2px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:16px;
+    color:var(--ink);
+    transition:border-color 0.3s;
+    appearance:none;
+    -webkit-appearance:none;
+    border-radius:0;
+  }
+  .form-select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23050708' fill-opacity='0.5' d='M5.5 7.5L10 12l4.5-4.5' stroke='%23050708' stroke-opacity='0.5' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 2px center;
+    background-size:18px;
+    padding-right:26px;
+    cursor:pointer;
+  }
+  .form-input::placeholder{color:rgba(5,7,8,0.32);}
+  .form-input:focus,
+  .form-select:focus{
+    outline:none;
+    border-bottom-color:var(--cyan-deep);
+  }
+  .form-select:invalid{color:rgba(5,7,8,0.32);}
+
+  .form-radio-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .form-radio-pill{
+    position:relative;
+  }
+  .form-radio-pill input{
+    position:absolute;
+    opacity:0;
+    width:100%;height:100%;
+    cursor:pointer;
+    margin:0;
+  }
+  .form-radio-pill label{
+    display:block;
+    padding:11px 18px;
+    border:1.5px solid rgba(5,7,8,0.16);
+    border-radius:100px;
+    font-size:13.5px;
+    font-weight:500;
+    cursor:pointer;
+    transition:all 0.25s var(--ease);
+    white-space:nowrap;
+  }
+  .form-radio-pill input:checked + label{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .form-radio-pill input:focus-visible + label{
+    outline:2px solid var(--cyan-deep);
+    outline-offset:2px;
+  }
+
+  .form-submit{
+    width:100%;
+    margin-top:14px;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:20px;
+    border-radius:100px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15.5px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    cursor:pointer;
+    transition:background 0.35s, transform 0.35s var(--ease);
+  }
+  .form-submit:hover{background:var(--cyan-deep);color:var(--ink);transform:translateY(-2px);}
+  .form-submit svg{width:19px;height:19px;}
+
+  .form-note{
+    margin-top:16px;
+    font-size:11.5px;
+    color:rgba(5,7,8,0.42);
+    text-align:center;
+    line-height:1.5;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer{
+    background:var(--ink);
+    color:rgba(247,247,245,0.5);
+    padding:56px 0 32px;
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:32px;
+    padding-bottom:32px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .footer-brand{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .footer-col-title{
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:rgba(247,247,245,0.35);
+    margin-bottom:14px;
+  }
+  .footer-col-item{
+    font-size:13.5px;
+    line-height:1.9;
+    color:rgba(247,247,245,0.65);
+  }
+  .footer-bottom{
+    margin-top:28px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:12px;
+    color:rgba(247,247,245,0.32);
+  }
+
+  /* ============ FLOATING WHATSAPP ============ */
+  .wa-float{
+    position:fixed;
+    bottom:24px;
+    right:24px;
+    z-index:90;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#1FAF52;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 28px rgba(0,0,0,0.28);
+    cursor:pointer;
+    border:none;
+  }
+  .wa-float svg{width:30px;height:30px;fill:#fff;}
+  .wa-float-pulse{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:#1FAF52;
+    animation:wa-pulse 2.2s ease-out infinite;
+  }
+  @keyframes wa-pulse{
+    0%{transform:scale(1);opacity:0.55;}
+    100%{transform:scale(1.9);opacity:0;}
+  }
+
+  @media(max-width:640px){
+    .wa-float{width:54px;height:54px;bottom:18px;right:18px;}
+    .wa-float svg{width:27px;height:27px;}
+  }
+
+  /* Reveal utility */
+  .reveal{opacity:0;transform:translateY(28px);}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:0.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:0.01ms !important;
+      scroll-behavior:auto !important;
+    }
+    .reveal{opacity:1;transform:none;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--cyan-deep);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-mark">
+      <span class="logo-dot"></span>
+      Disk Óculos
+    </div>
+    <a href="#agendar" class="topbar-cta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.83 14.14c-.24.69-1.4 1.32-1.94 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.89 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.6-.14.24.09 1.55.73 1.82.86.27.14.44.2.51.32.06.13.06.71-.19 1.4Z"/></svg>
+      <span>Agendar exame</span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <span class="rule"></span>
+        <span class="eyebrow">Exame de visão · Curitiba/PR</span>
+      </div>
+      <h1 class="hero-headline reveal">
+        Enxergue com <em>clareza</em>. Comece pelo exame.
+      </h1>
+      <p class="hero-sub reveal">
+        Exame de visão completo, sem dilatação de pupila, feito por profissionais experientes — 25 anos cuidando da visão de Curitiba. Marque em menos de 1 minuto pelo WhatsApp.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a href="#agendar" class="btn-primary" id="hero-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          Agendar meu horário
+        </a>
+        <div class="price-tag">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;">
+              <span class="price-old">R$ 80,00</span>
+              <span class="price-new">R$ 49<span class="cents">,90</span></span>
+            </div>
+            <div class="price-caption">valor promocional do exame</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div>
+          <div class="hero-stat-num">25 anos</div>
+          <div class="hero-stat-label">de mercado em Curitiba</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">20–30 min</div>
+          <div class="hero-stat-label">duração média do exame</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">8 a 100</div>
+          <div class="hero-stat-label">anos, todas as idades</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE: SCOPE ============ -->
+<section class="scope-section">
+  <div class="wrap">
+    <div class="scope-inner">
+      <div class="scope-visual reveal">
+        <div class="scope-ring r1"></div>
+        <div class="scope-ring r2"></div>
+        <div class="scope-crosshair"></div>
+        <span class="scope-tick t1">20/20</span>
+        <span class="scope-tick t2">FOCO</span>
+        <span class="scope-tick t3">OD</span>
+        <span class="scope-tick t4">OE</span>
+        <div class="scope-ring r3"></div>
+        <div class="scope-center">
+          <div class="scope-pupil" aria-hidden="true"></div>
+        </div>
+        <span class="scope-caption">SEM DILATAÇÃO</span>
+      </div>
+
+      <div class="scope-text">
+        <span class="eyebrow scope-eyebrow">O exame</span>
+        <h2 class="scope-title reveal">O que acontece na sua consulta</h2>
+        <p class="scope-desc reveal">
+          Um exame direto, sem espera desnecessária e sem o incômodo da dilatação de pupila — você sai da loja enxergando bem, sem ficar horas com a visão embaçada.
+        </p>
+
+        <div class="scope-list reveal">
+          <div class="scope-item">
+            <span class="scope-item-label">Duração</span>
+            <span class="scope-item-val">20 a 30 minutos, do início ao fim</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-item-label">Método</span>
+            <span class="scope-item-val">Sem dilatação de pupila — sem visão embaçada depois</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-item-label">Idades</span>
+            <span class="scope-item-val">A partir de 8 anos, sem limite superior de idade</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-item-label">Levar</span>
+            <span class="scope-item-val">Documento pessoal com foto (RG e CPF)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="steps-section">
+  <div class="wrap">
+    <div class="steps-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2 class="steps-title reveal">Três passos até sua <em>nova visão</em></h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <span class="step-num">01</span>
+        <h3 class="step-title">Você agenda</h3>
+        <p class="step-desc">Preenche o formulário abaixo com seus dados e o melhor dia e horário. Leva menos de 1 minuto.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">02</span>
+        <h3 class="step-title">Confirmamos no WhatsApp</h3>
+        <p class="step-desc">Recebemos sua solicitação direto no nosso WhatsApp e confirmamos o horário com você pessoalmente.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">03</span>
+        <h3 class="step-title">Você faz o exame</h3>
+        <p class="step-desc">Vem até a loja na Rua Raul Pompéia, faz o exame em 20 a 30 minutos e já sai com o resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAILS ============ -->
+<section class="details-section">
+  <div class="wrap">
+    <div class="details-grid">
+      <div class="reveal">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3 class="detail-title">Exame sem dilatação</h3>
+        <p class="detail-desc">Você sai da loja enxergando normalmente, sem aquele desconforto de horas com a visão embaçada.</p>
+      </div>
+      <div class="reveal">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="detail-title">20 a 30 minutos</h3>
+        <p class="detail-desc">Rápido o suficiente para caber numa pausa do trabalho ou entre outros compromissos do dia.</p>
+      </div>
+      <div class="reveal">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="detail-title">De 8 a 100 anos</h3>
+        <p class="detail-desc">Atendemos crianças, jovens, adultos e idosos — toda a família pode agendar o exame.</p>
+      </div>
+      <div class="reveal">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 class="detail-title">Só com agendamento</h3>
+        <p class="detail-desc">Para garantir seu horário exato e evitar espera, o atendimento é feito somente por agendamento prévio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORM ============ -->
+<section class="form-section" id="agendar">
+  <div class="wrap">
+    <div class="form-inner">
+      <div class="form-side">
+        <div>
+          <span class="eyebrow" style="color:var(--cyan);">Agende agora</span>
+          <h2 class="form-side-title" style="margin-top:16px;">Seu horário está a um <em>formulário</em> de distância</h2>
+          <p class="form-side-desc">Preencha ao lado e enviaremos direto para o nosso WhatsApp — respondemos rápido para confirmar o melhor dia e horário para você.</p>
+
+          <div class="form-side-quote">
+            <p class="form-side-quote-text">"Fazer clientes satisfeitos, com uma visão diferente de atendimento."</p>
+            <p class="form-side-quote-attr">— Disk Óculos, 25 anos em Curitiba</p>
+          </div>
+        </div>
+
+        <div class="form-side-badges">
+          <div class="form-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            Rua Raul Pompéia, 855 — Fazendinha, Curitiba
+          </div>
+          <div class="form-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Seg a sex 08h–18h30 · Sáb 08h–16h
+          </div>
+          <div class="form-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span id="phone-display-1">(41) 99993-3125</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-main">
+        <form id="agendamento-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="nome">Nome do paciente</label>
+            <input class="form-input" type="text" id="nome" name="nome" placeholder="Nome completo de quem fará o exame" required autocomplete="name">
+          </div>
+
+          <div class="form-group split">
+            <div>
+              <label class="form-label" for="telefone">WhatsApp / Telefone</label>
+              <input class="form-input" type="tel" id="telefone" name="telefone" placeholder="(41) 99999-9999" required autocomplete="tel" inputmode="numeric" pattern="\(\d{2}\)\s\d{4,5}-\d{4}" title="Digite um telefone válido com DDD, ex: (41) 99999-9999">
+            </div>
+            <div>
+              <label class="form-label" for="idade">Idade do paciente</label>
+              <input class="form-input" type="number" id="idade" name="idade" placeholder="Ex: 32" required min="8" max="120" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="form-group split">
+            <div>
+              <label class="form-label" for="dia">Dia preferido</label>
+              <input class="form-input" type="date" id="dia" name="dia" required>
+            </div>
+            <div>
+              <label class="form-label" for="turno">Turno preferido</label>
+              <select class="form-select" id="turno" name="turno" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="Manhã (08h–12h)">Manhã (08h–12h)</option>
+                <option value="Tarde (13h–18h30)">Tarde (13h–18h30)</option>
+                <option value="Qualquer horário">Qualquer horário</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Já usa óculos hoje?</label>
+            <div class="form-radio-group" id="usa-oculos-group">
+              <div class="form-radio-pill">
+                <input type="radio" id="usa-sim" name="usaOculos" value="Sim, já uso óculos" required>
+                <label for="usa-sim">Sim</label>
+              </div>
+              <div class="form-radio-pill">
+                <input type="radio" id="usa-nao" name="usaOculos" value="Não uso óculos ainda">
+                <label for="usa-nao">Não</label>
+              </div>
+              <div class="form-radio-pill">
+                <input type="radio" id="usa-nao-sei" name="usaOculos" value="Não sei se preciso">
+                <label for="usa-nao-sei">Não sei se preciso</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="form-submit">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.83 14.14c-.24.69-1.4 1.32-1.94 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.89 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.6-.14.24.09 1.55.73 1.82.86.27.14.44.2.51.32.06.13.06.71-.19 1.4Z"/></svg>
+            Enviar e agendar pelo WhatsApp
+          </button>
+          <p class="form-note">Ao enviar, você será direcionado ao WhatsApp da Disk Óculos com sua solicitação já preenchida. Exame promocional: R$ 49,90 (de R$ 80,00).</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-dot"></span>
+          Disk Óculos
+        </div>
+        <p style="margin-top:14px;font-size:13px;max-width:260px;line-height:1.6;color:rgba(247,247,245,0.45);">25 anos cuidando da visão de Curitiba e região metropolitana.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Loja</div>
+        <div class="footer-col-item">Rua Raul Pompéia, 855, Loja 2</div>
+        <div class="footer-col-item">Fazendinha, Curitiba/PR</div>
+        <div class="footer-col-item">CEP 81240-000</div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Horário</div>
+        <div class="footer-col-item">Seg a sex — 08h às 18h30</div>
+        <div class="footer-col-item">Sábado — 08h às 16h</div>
+        <div class="footer-col-item">Domingo — Fechado</div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contato</div>
+        <div class="footer-col-item"><span id="phone-display-2">(41) 99993-3125</span></div>
+        <div class="footer-col-item">oticasdiskoculos@gmail.com</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Disk Óculos. Todos os direitos reservados.</span>
+      <span>Site desenvolvido por Elite Systems</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<button class="wa-float" id="wa-float-btn" aria-label="Falar no WhatsApp">
+  <span class="wa-float-pulse"></span>
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.83 14.14c-.24.69-1.4 1.32-1.94 1.4-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.17.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.49-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.89 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.6-.14.24.09 1.55.73 1.82.86.27.14.44.2.51.32.06.13.06.71-.19 1.4Z"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+
+  // ============ CONFIG ============
+  // Para trocar o número de WhatsApp em TODO o site, edite apenas a linha abaixo.
+  const WHATSAPP_NUMBER = "5541999933125"; // (41) 99993-3125 — número oficial de agendamento da Disk Óculos
+
+  // Formata "5541999933125" → "(41) 99993-3125" e preenche todos os pontos do site que exibem o número
+  function formatPhoneDisplay(fullNumber){
+    const local = fullNumber.replace(/^55/, ''); // remove código do país
+    const ddd = local.slice(0, 2);
+    const rest = local.slice(2);
+    return `(${ddd}) ${rest.slice(0, 5)}-${rest.slice(5)}`;
+  }
+  const phoneDisplay = formatPhoneDisplay(WHATSAPP_NUMBER);
+  document.querySelectorAll('[id^="phone-display-"]').forEach(function(el){
+    el.textContent = phoneDisplay;
+  });
+
+  // Abre o WhatsApp com segurança (noopener/noreferrer) e detecta bloqueio de pop-up.
+  // Se o navegador bloquear a nova aba, mostra um link clicável de fallback em vez de falhar silenciosamente.
+  function openWhatsApp(message){
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    const win = window.open(url, '_blank', 'noopener,noreferrer');
+
+    if (!win || win.closed || typeof win.closed === 'undefined') {
+      showPopupFallback(url);
+    }
+  }
+
+  // Cria (ou reaproveita) uma faixa fixa no rodapé com link direto, caso o pop-up tenha sido bloqueado
+  function showPopupFallback(url){
+    let fallback = document.getElementById('wa-popup-fallback');
+    if (!fallback) {
+      fallback = document.createElement('div');
+      fallback.id = 'wa-popup-fallback';
+      fallback.setAttribute('role', 'alert');
+      fallback.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:200;background:#050708;color:#F7F7F5;padding:16px 20px;border-radius:14px;font-family:"Space Grotesk",sans-serif;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 12px 32px rgba(0,0,0,0.35);flex-wrap:wrap;';
+      document.body.appendChild(fallback);
+    }
+    fallback.innerHTML = '';
+
+    const text = document.createElement('span');
+    text.textContent = 'Seu navegador bloqueou a abertura automática.';
+    text.style.cssText = 'flex:1;min-width:200px;';
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Abrir WhatsApp';
+    link.style.cssText = 'background:#00F5F0;color:#050708;padding:10px 18px;border-radius:100px;font-weight:600;text-decoration:none;white-space:nowrap;';
+
+    fallback.appendChild(text);
+    fallback.appendChild(link);
+  }
+
+  // ============ FLOATING WHATSAPP BUTTON ============
+  const waFloatBtn = document.getElementById('wa-float-btn');
+  waFloatBtn.addEventListener('click', function(){
+    const msg = "Olá! Vim pelo site e gostaria de agendar um exame de visão.";
+    openWhatsApp(msg);
+  });
+
+  // ============ DATE MIN (não permitir agendar no passado) ============
+  const diaInput = document.getElementById('dia');
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  diaInput.min = `${yyyy}-${mm}-${dd}`;
+
+  // ============ PHONE MASK ============
+  const telInput = document.getElementById('telefone');
+  telInput.addEventListener('input', function(e){
+    let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length > 10) {
+      v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+    } else if (v.length > 6) {
+      v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+    } else if (v.length > 2) {
+      v = v.replace(/^(\d{2})(\d{0,5}).*/, '($1) $2');
+    } else if (v.length > 0) {
+      v = v.replace(/^(\d{0,2})/, '($1');
+    }
+    e.target.value = v;
+  });
+
+  // ============ FORM SUBMIT → WHATSAPP DEEP LINK ============
+  const form = document.getElementById('agendamento-form');
+
+  function formatDateBR(isoDate){
+    if (!isoDate) return "";
+    const [y, m, d] = isoDate.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const nome = document.getElementById('nome').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const idade = document.getElementById('idade').value.trim();
+    const dia = formatDateBR(document.getElementById('dia').value);
+    const turno = document.getElementById('turno').value;
+    const usaOculosEl = form.querySelector('input[name="usaOculos"]:checked');
+    const usaOculos = usaOculosEl ? usaOculosEl.value : "Não informado";
+
+    const mensagem =
+`Olá! Gostaria de agendar um exame de visão. Seguem meus dados:
+
+*Nome:* ${nome}
+*Telefone:* ${telefone}
+*Idade do paciente:* ${idade} anos
+*Dia preferido:* ${dia}
+*Turno preferido:* ${turno}
+*Já usa óculos?* ${usaOculos}
+
+Aguardo a confirmação do horário. Obrigado(a)!`;
+
+    openWhatsApp(mensagem);
+  });
+
+  // ============ GSAP SCROLL REVEALS ============
+  gsap.registerPlugin(ScrollTrigger);
+
+  const heroEls = gsap.utils.toArray('.hero .reveal');
+  gsap.timeline({defaults:{ease:'power3.out'}})
+    .to(heroEls, {
+      opacity:1,
+      y:0,
+      duration:1.1,
+      stagger:0.12
+    });
+
+  gsap.utils.toArray('section:not(.hero) .reveal').forEach(function(el){
+    gsap.to(el, {
+      opacity:1,
+      y:0,
+      duration:0.9,
+      ease:'power3.out',
+      scrollTrigger:{
+        trigger:el,
+        start:'top 88%',
+        toggleActions:'play none none none'
+      }
+    });
+  });
+
+  // Scope rings subtle parallax rotation on scroll
+  gsap.to('.scope-ring.r2', {
+    rotation:20,
+    ease:'none',
+    scrollTrigger:{
+      trigger:'.scope-section',
+      start:'top bottom',
+      end:'bottom top',
+      scrub:1
+    }
+  });
+
+  // ============ EYE PUPIL — movimento ocular sutil e contínuo ============
+  // A pupila se desloca dentro do olho em pequenos passos, com pausas — imita
+  // o jeito natural como um olho "observa ao redor", sem seguir cursor (mais
+  // seguro em mobile) e sem repetir sempre o mesmo padrão.
+  const scopePupil = document.querySelector('.scope-pupil');
+  if (scopePupil && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const RANGE = 7; // % de deslocamento máximo do centro, em qualquer direção
+
+    function randomInRange(min, max){
+      return Math.random() * (max - min) + min;
+    }
+
+    function nextGaze(){
+      const x = randomInRange(-RANGE, RANGE);
+      const y = randomInRange(-RANGE, RANGE);
+      const holdTime = randomInRange(1.4, 3.2); // pausa "olhando" naquele ponto
+
+      gsap.to(scopePupil, {
+        xPercent: x,
+        yPercent: y,
+        duration: randomInRange(0.5, 0.9),
+        ease: 'power2.inOut',
+        onComplete: function(){
+          gsap.delayedCall(holdTime, nextGaze);
+        }
+      });
+    }
+
+    // Só inicia o looping quando o olho entra na tela, para não gastar ciclo à toa fora de vista
+    ScrollTrigger.create({
+      trigger: '.scope-visual',
+      start: 'top 90%',
+      once: true,
+      onEnter: nextGaze
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
